@@ -399,8 +399,12 @@ Currently, my main professional focus is Network Automation and Artificial Intel
           <div class="time-body">
             <h3>Senior Network &amp; Security Engineer</h3>
             <p>
-              Worked as part of the NIaaS (Network Infrastructure as a Service) team, responsible for the operation, development, security, and lifecycle management of a large-scale enterprise and data center network infrastructure distributed across four countries, including nine data centers and corporate office environments.
+              Cembra is a leading Swiss financial services provider specializing in consumer finance, leasing, credit cards, and digital payment solutions.
             </p>
+            <p>
+              Working as part of the Network &amp; Security team, responsible for the design, operation, development, security, and lifecycle management of enterprise network infrastructure across two data centers, corporate offices, remote branch offices, and Microsoft Azure cloud environments.
+            </p>
+            <button class="cembra-more-details tele2-details-link" type="button" aria-haspopup="dialog" aria-controls="cembra-modal">More details →</button>
           </div>
         </article>
 
@@ -889,6 +893,31 @@ Currently, my main professional focus is Network Automation and Artificial Intel
       </div>
     </div>
 
+    <div class="network-modal" id="cembra-modal" aria-hidden="true">
+      <div class="network-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cembra-modal-title">
+        <button class="network-modal-close cembra-modal-close" type="button" aria-label="Close Cembra work experience details">×</button>
+        <div class="network-modal-header">
+          <div class="eyebrow">CEMBRA · WORK EXPERIENCE</div>
+          <h2 id="cembra-modal-title">Senior Network &amp; Security Engineer</h2>
+          <p>Cembra is a leading Swiss financial services provider specializing in consumer finance, leasing, credit cards, and digital payment solutions.</p>
+          <p>Working as part of the Network &amp; Security team, responsible for the design, operation, development, security, and lifecycle management of enterprise network infrastructure across two data centers, corporate offices, remote branch offices, and Microsoft Azure cloud environments.</p>
+        </div>
+        <section class="network-detail-section">
+          <h3>Key responsibilities</h3>
+          <ul>
+            <li>Management and development of enterprise network and security infrastructure, including firewalls, routers, switches, SD-WAN, Cisco ISE, wireless networks, and proxy solutions.</li>
+            <li>Administration and development of Microsoft Azure network infrastructure and hybrid cloud connectivity.</li>
+            <li>Management of remote access SSL VPN and site-to-site IPsec VPN solutions.</li>
+            <li>Design and implementation of network and security architectures, ensuring scalability, high availability, resilience, and security.</li>
+            <li>Development and implementation of network automation solutions to improve operational efficiency and configuration consistency.</li>
+            <li>Network security monitoring, log analysis, and troubleshooting using Splunk.</li>
+            <li>Infrastructure lifecycle management, including software upgrades, vulnerability remediation, and technology modernization.</li>
+            <li>Advanced troubleshooting, incident resolution, change management, and operational support within a business-critical banking environment.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
     <div class="network-modal" id="tele2-modal" aria-hidden="true">
       <div class="network-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tele2-modal-title">
         <button class="network-modal-close tele2-modal-close" type="button" aria-label="Close Tele2 work experience details">×</button>
@@ -1081,5 +1110,36 @@ Currently, my main professional focus is Network Automation and Artificial Intel
   </footer>
 
   <script src="script.js?v=122"></script>
+  <script>
+    // Cembra work experience details modal
+    (() => {
+      const button = document.querySelector(".cembra-more-details");
+      const modal = document.getElementById("cembra-modal");
+      const closeBtn = modal.querySelector(".cembra-modal-close");
+      let lastFocusedElement, previousOverflow;
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = previousOverflow;
+        lastFocusedElement?.focus();
+      }
+      button.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
+      });
+    })();
+  </script>
 </body>
 </html>
