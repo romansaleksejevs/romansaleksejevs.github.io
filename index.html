@@ -415,10 +415,14 @@ Currently, my main professional focus is Network Automation and Artificial Intel
             <span>2024.07 - 2026.04</span>
           </div>
           <div class="time-body">
-            <h3>Senior Network Security Engineer</h3>
+            <h3>Senior Network Engineer</h3>
             <p>
-              Worked as part of the NIaaS (Network Infrastructure as a Service) team, responsible for the operation, development, security, and lifecycle management of a large-scale enterprise and data center network infrastructure distributed across four countries, including nine data centers and corporate office environments.
+              Qbeyond is a German IT service provider specializing in managed IT services, cloud computing, cybersecurity, digital transformation, and enterprise IT infrastructure solutions.
             </p>
+            <p>
+              Worked as part of the Network Operations team, responsible for the design, operation, development, security, and lifecycle management of a large-scale enterprise and data center network infrastructure distributed across four countries, including nine data centers and corporate office environments.
+            </p>
+            <button class="qbeyond-more-details tele2-details-link" type="button" aria-haspopup="dialog" aria-controls="qbeyond-modal">More details →</button>
           </div>
         </article>
 
@@ -918,6 +922,33 @@ Currently, my main professional focus is Network Automation and Artificial Intel
       </div>
     </div>
 
+    <div class="network-modal" id="qbeyond-modal" aria-hidden="true">
+      <div class="network-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="qbeyond-modal-title">
+        <button class="network-modal-close qbeyond-modal-close" type="button" aria-label="Close Qbeyond work experience details">×</button>
+        <div class="network-modal-header">
+          <div class="eyebrow">QBEYOND · WORK EXPERIENCE</div>
+          <h2 id="qbeyond-modal-title">Senior Network Engineer</h2>
+          <p>Qbeyond is a German IT service provider specializing in managed IT services, cloud computing, cybersecurity, digital transformation, and enterprise IT infrastructure solutions.</p>
+          <p>Worked as part of the Network Operations team, responsible for the design, operation, development, security, and lifecycle management of a large-scale enterprise and data center network infrastructure distributed across four countries, including nine data centers and corporate office environments.</p>
+        </div>
+        <section class="network-detail-section">
+          <h3>Key responsibilities</h3>
+          <ul>
+            <li>Management and development of enterprise and data center network infrastructure, including routing, switching, firewalls, and network security solutions.</li>
+            <li>Design, implementation, and optimization of scalable, secure, and highly available network architectures.</li>
+            <li>Administration and development of network security solutions, including firewalls, IDS/IPS, DDoS mitigation systems, and cloud-based security platforms.</li>
+            <li>Management and optimization of network connectivity between data centers, corporate offices, and customer environments.</li>
+            <li>Development and implementation of network automation solutions using Python to improve operational efficiency and reduce manual configuration tasks.</li>
+            <li>Network security assessments, vulnerability analysis, risk evaluation, and implementation of remediation measures.</li>
+            <li>Infrastructure lifecycle management, including software upgrades, hardware replacements, network migrations, and technology modernization.</li>
+            <li>Advanced network troubleshooting, performance optimization, root cause analysis, incident resolution, and change management.</li>
+            <li>Preparation and maintenance of technical documentation, network architecture diagrams, and operational procedures.</li>
+            <li>Collaboration with international engineering teams and customers to ensure the availability, performance, and security of business-critical IT infrastructure.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
     <div class="network-modal" id="tele2-modal" aria-hidden="true">
       <div class="network-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="tele2-modal-title">
         <button class="network-modal-close tele2-modal-close" type="button" aria-label="Close Tele2 work experience details">×</button>
@@ -1116,6 +1147,37 @@ Currently, my main professional focus is Network Automation and Artificial Intel
       const button = document.querySelector(".cembra-more-details");
       const modal = document.getElementById("cembra-modal");
       const closeBtn = modal.querySelector(".cembra-modal-close");
+      let lastFocusedElement, previousOverflow;
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        previousOverflow = document.body.style.overflow;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = previousOverflow;
+        lastFocusedElement?.focus();
+      }
+      button.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", e => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
+      });
+    })();
+  </script>
+  <script>
+    // Qbeyond work experience details modal
+    (() => {
+      const button = document.querySelector(".qbeyond-more-details");
+      const modal = document.getElementById("qbeyond-modal");
+      const closeBtn = modal.querySelector(".qbeyond-modal-close");
       let lastFocusedElement, previousOverflow;
       function openModal() {
         lastFocusedElement = document.activeElement;
